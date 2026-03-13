@@ -191,6 +191,11 @@ contract MetaNodeStake is
         _;
     }
 
+    /// @custom:oz-upgrades-unsafe-allow constructor
+    constructor() {
+        _disableInitializers();
+    }
+
     /**
      * @notice Set MetaNode token address. Set basic info when deploying.
      */
@@ -206,7 +211,7 @@ contract MetaNodeStake is
         );
 
         __AccessControl_init();
-        __UUPSUpgradeable_init();
+        __Pausable_init();
         _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);
         _grantRole(UPGRADE_ROLE, msg.sender);
         _grantRole(ADMIN_ROLE, msg.sender);
